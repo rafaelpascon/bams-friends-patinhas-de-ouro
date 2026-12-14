@@ -3,16 +3,6 @@
   if (!bloco) return;
 
   const formatadorBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-  // Valor fixo da venda em Goiânia, já incluído no total que fica no Supabase.
-  const LOJINHA_GOIANIA = 386.1;
-
-  function detalharTotal(arrecadado) {
-    return criarElemento(
-      'p', 'meta-detalhe',
-      'Inclui ' + formatadorBRL.format(arrecadado - LOJINHA_GOIANIA) + ' de doações e ' +
-        formatadorBRL.format(LOJINHA_GOIANIA) + ' da ação da lojinha em Goiânia.'
-    );
-  }
 
   function formatarAtualizacao(iso) {
     const data = new Date(iso);
@@ -48,7 +38,6 @@
     linhas.appendChild(colArrecadado);
     linhas.appendChild(colMeta);
     bloco.appendChild(linhas);
-    bloco.appendChild(detalharTotal(arrecadado));
 
     const barraFora = criarElemento('div', 'meta-barra');
     barraFora.setAttribute('role', 'progressbar');
@@ -81,7 +70,6 @@
     ));
 
     bloco.appendChild(criarElemento('p', 'meta-valor', 'Total doado até o momento: ' + formatadorBRL.format(arrecadado)));
-    bloco.appendChild(detalharTotal(arrecadado));
     bloco.appendChild(criarElemento('p', 'meta-atualizado', 'Última atualização: ' + formatarAtualizacao(atualizadoEm)));
 
     const linkPix = criarElemento('a', 'meta-pix-link', 'Contribuir pelo PIX');

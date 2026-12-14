@@ -14,7 +14,7 @@ function configuracao() {
     chave: SUPABASE_SERVICE_ROLE_KEY,
     turnstile: TURNSTILE_SECRET_KEY,
     sal: VOTE_SALT,
-    maxPorIp: parseInt(process.env.MAX_VOTES_PER_IP || '6', 10) || 6,
+    maxPorIp: parseInt(process.env.MAX_VOTES_PER_IP || '', 10) || null,
     siteKey: process.env.TURNSTILE_SITE_KEY || SITEKEY_PADRAO,
     modoTeste: process.env.VOTE_TEST_MODE === '1',
     senhaAcompanhar: process.env.ACOMPANHAR_SENHA || '',
@@ -65,6 +65,10 @@ function candidatasDaEtapa(numero, vencedorasPorEtapa) {
   const excluidas = new Set();
   for (let n = 1; n < numero; n++) (vencedorasPorEtapa[n] || []).forEach((id) => excluidas.add(id));
   return IDS.filter((id) => !excluidas.has(id));
+}
+
+function votosPorPessoa(etapa) {
+  return etapa === 2 ? 3 : 2;
 }
 
 function calcularEstado(etapas, agora) {
@@ -137,4 +141,5 @@ module.exports = {
   contarLinhas,
   candidatasDaEtapa,
   calcularEstado,
+  votosPorPessoa,
 };

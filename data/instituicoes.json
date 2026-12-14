@@ -45,7 +45,11 @@
     "prestacao_de_contas": "A instituição se compromete a realizar a prestação de contas posteriormente, apresentando os comprovantes referentes à utilização do recurso.",
     "instagram": "@instituto.ongato",
     "foto": "assets/instituicoes/03.webp",
-    "status": "candidata"
+    "status": "candidata",
+    "repasse": {
+      "valor": 1500,
+      "data": "2026-11-18"
+    }
   },
   {
     "numero": 4,
@@ -67,8 +71,8 @@
     "numero": 5,
     "id": "caogonhal",
     "nome": "Cãogonhal",
-    "uf": null,
-    "localizacao": "Não informado",
+    "uf": "MG",
+    "localizacao": "Minas Gerais",
     "animais_sob_cuidados": "27 cães",
     "especies": "Cães",
     "destinacao_recurso": "Alimentação",
@@ -83,8 +87,8 @@
     "numero": 6,
     "id": "instituto-resgatocao",
     "nome": "Instituto ResGatoCão",
-    "uf": null,
-    "localizacao": "Não informado",
+    "uf": "MG",
+    "localizacao": "Belo Horizonte – MG",
     "animais_sob_cuidados": "66 — 37 gatos e 29 cães",
     "especies": "Gatos e cães",
     "destinacao_recurso": "Alimentação",
@@ -477,7 +481,11 @@
     "prestacao_de_contas": "A instituição realiza prestação de contas, podendo apresentar fotos e vídeos. Também é possível realizar o pagamento diretamente ao fornecedor.",
     "instagram": "@adote.casadosanjos",
     "foto": "assets/instituicoes/30.webp",
-    "status": "candidata"
+    "status": "candidata",
+    "repasse": {
+      "valor": 1500,
+      "data": "2026-11-18"
+    }
   },
   {
     "numero": 31,

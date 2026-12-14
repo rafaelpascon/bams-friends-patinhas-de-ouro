@@ -1,4 +1,4 @@
-const { configuracao, lerEtapas, calcularEstado } = require('./_comum');
+const { configuracao, lerEtapas, calcularEstado, votosPorPessoa } = require('./_comum');
 
 module.exports = async (req, res) => {
   if (req.method !== 'GET') {
@@ -13,6 +13,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     return res.status(200).json({
       etapaAtual: estado.etapaAtual,
+      votosPorPessoa: votosPorPessoa(estado.etapaAtual),
       fase: estado.fase,
       inicioEm: estado.inicioEm,
       fimEm: estado.fimEm,
