@@ -192,6 +192,7 @@ body {
 .meta-linhas {
   display: flex;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 1rem;
   margin-bottom: 0.75rem;
 }
@@ -223,6 +224,12 @@ body {
   background: #FCB629;
   border-radius: 999px;
   transition: width 0.6s ease;
+}
+
+.meta-detalhe {
+  font-size: 14px;
+  color: #4A2F26;
+  margin-bottom: 0.75rem;
 }
 
 .meta-falta {
