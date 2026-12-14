@@ -622,5 +622,53 @@
     "instagram": "@uniaodeprotecaoanimalsalvador",
     "foto": "assets/instituicoes/39.webp",
     "status": "candidata"
+  },
+  {
+    "numero": 40,
+    "id": "a4",
+    "nome": "Associação dos Amigos dos Animais Abandonados – A4",
+    "uf": "PB",
+    "localizacao": "Campina Grande – PB",
+    "animais_sob_cuidados": "Cerca de 98 animais",
+    "especies": "Cães e gatos.",
+    "destinacao_recurso": "Compra de ração, medicamentos e materiais de limpeza para a manutenção e higienização da ONG.",
+    "sobre": "A Associação dos Amigos dos Animais Abandonados (A4) atua desde 2004 no acolhimento e tratamento de cães e gatos em situação de abandono, na cidade de Campina Grande/PB. Além do trabalho de proteção e cuidado, a ONG também promove campanhas de sensibilização e conscientização da sociedade, desenvolvendo ações educativas, eventos e campanhas de adoção, com o objetivo de incentivar a responsabilidade e o respeito aos animais.",
+    "uso_do_apoio": "O recurso de R$ 1.500 será destinado à compra de ração e medicamentos, além de materiais necessários para a limpeza e higienização geral da ONG, contribuindo para a manutenção do espaço e para a continuidade dos cuidados oferecidos aos cerca de 98 animais atendidos pela instituição.",
+    "prestacao_de_contas": "A instituição confirmou que está de acordo em realizar a prestação de contas da utilização do recurso, apresentando os respectivos comprovantes.",
+    "instagram": "@a4.ong",
+    "foto": "assets/instituicoes/40.webp",
+    "status": "candidata"
+  },
+  {
+    "numero": 41,
+    "id": "projeto-meg",
+    "nome": "Associação Projeto Meg",
+    "uf": "MG",
+    "localizacao": "Vespasiano – MG",
+    "animais_sob_cuidados": "32 animais",
+    "especies": "Cães e gatos.",
+    "destinacao_recurso": "Compra de medicamentos, insumos veterinários e pagamento de despesas com clínicas veterinárias.",
+    "sobre": "O Projeto Meg nasceu do amor pelos animais e da vontade de transformar histórias de abandono em histórias de esperança. A associação trabalha para oferecer acolhimento, cuidados, recuperação e novas oportunidades a animais em situação de vulnerabilidade. Por meio de lares temporários, hospedagens, parcerias e uma rede de pessoas comprometidas, busca proporcionar a cada animal a chance de conhecer o cuidado, o respeito e o amor de uma família. O trabalho é movido pela certeza de que cada vida importa e merece uma segunda chance, transformando histórias por meio da proteção e do compromisso com os animais.",
+    "uso_do_apoio": "O recurso de R$ 1.500 será destinado à compra de medicamentos, aquisição de insumos veterinários e pagamento de despesas com clínicas, contribuindo para a continuidade dos cuidados oferecidos aos animais atendidos pela associação.",
+    "prestacao_de_contas": "A instituição confirmou que está de acordo em realizar a prestação de contas da utilização do recurso, apresentando os respectivos comprovantes.",
+    "instagram": "@projetomeg_",
+    "foto": "assets/instituicoes/41.webp",
+    "status": "candidata"
+  },
+  {
+    "numero": 42,
+    "id": "instituto-eu-salvo-vidas",
+    "nome": "Instituto Eu Salvo Vidas",
+    "uf": "RS",
+    "localizacao": "Viamão – RS",
+    "animais_sob_cuidados": "Mais de 400 animais",
+    "especies": "Cães, gatos, cavalos e porcos resgatados pelo instituto.",
+    "destinacao_recurso": "Compra de ração para alimentação dos animais acolhidos.",
+    "sobre": "O Instituto Eu Salvo Vidas atua diariamente no resgate de animais em situações críticas, oferecendo atendimento veterinário, reabilitação física e emocional e a oportunidade de um recomeço por meio da adoção responsável. Atualmente, o instituto acolhe mais de 400 animais resgatados e reabilitados, que aguardam a oportunidade de encontrar um lar amoroso e responsável. Além do trabalho de resgate, o instituto busca conscientizar a sociedade sobre respeito, cuidado e responsabilidade com os animais.",
+    "uso_do_apoio": "O recurso de R$ 1.500 será destinado à compra de ração para garantir a alimentação dos mais de 400 animais acolhidos pelo instituto.",
+    "prestacao_de_contas": "A instituição confirmou que está de acordo em realizar a prestação de contas da utilização do recurso, apresentando os respectivos comprovantes.",
+    "instagram": "@institutoeusalvovidas",
+    "foto": "assets/instituicoes/42.webp",
+    "status": "candidata"
   }
 ]
