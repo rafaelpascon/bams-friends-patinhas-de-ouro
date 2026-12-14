@@ -3,14 +3,15 @@
   if (!secao) return;
 
   const POR_PAGINA = 12;
+  const ORDINAIS = ['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta', 'Sétima'];
   const ATUALIZACAO_MS = 60000;
-  const VOTOS_POR_PESSOA = 2;
   const formatadorBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const $ = function (id) {
     return document.getElementById(id);
   };
   const el = {
     etapa: $('votacao-etapa'),
+    regra: $('votacao-regra'),
     prazo: $('votacao-prazo'),
     aviso: $('votacao-aviso'),
     controles: $('votacao-controles'),
@@ -93,17 +94,26 @@
     return nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes.join('');
   }
 
+  function limiteDeVotos() {
+    return estado.votosPorPessoa || 2;
+  }
+
   function modoBotao() {
     if (estado.fase !== 'aberta') return 'bloqueado';
-    return votosUsados(estado.etapaAtual) >= VOTOS_POR_PESSOA ? 'votou' : 'ativo';
+    return votosUsados(estado.etapaAtual) >= limiteDeVotos() ? 'votou' : 'ativo';
+  }
+
+  function restantesTexto() {
+    const falta = limiteDeVotos() - votosUsados(estado.etapaAtual);
+    return 'Você ainda pode votar em mais ' + falta + (falta === 1 ? ' instituição.' : ' instituições.');
   }
 
   function mensagemDeVotos() {
     const usados = votosUsados(estado.etapaAtual);
-    if (usados >= VOTOS_POR_PESSOA) return 'Você usou seus ' + VOTOS_POR_PESSOA + ' votos nesta etapa. Obrigado por participar!';
+    if (usados >= limiteDeVotos()) return 'Você usou seus ' + limiteDeVotos() + ' votos nesta etapa. Obrigado por participar!';
     if (usados > 0) {
-      const falta = VOTOS_POR_PESSOA - usados;
-      return 'Você já usou ' + usados + ' de ' + VOTOS_POR_PESSOA + ' votos. Falta ' + falta + (falta === 1 ? ' voto' : ' votos') + ' nesta etapa, em outra instituição.';
+      const falta = limiteDeVotos() - usados;
+      return 'Você já usou ' + usados + ' de ' + limiteDeVotos() + ' votos. Falta ' + falta + (falta === 1 ? ' voto' : ' votos') + ' nesta etapa, em outra instituição.';
     }
     return '';
   }
@@ -139,6 +149,7 @@
       aviso = 'A votação terminou. Obrigado a todas as pessoas que participaram!';
     }
 
+    if (e) el.regra.textContent = 'Cada pessoa tem ' + limiteDeVotos() + ' votos nesta etapa, em instituições diferentes.';
     el.etapa.textContent = titulo;
     el.prazo.textContent = prazo;
     el.aviso.textContent = aviso;
@@ -169,33 +180,27 @@
     return card;
   }
 
-  // Só aparecem etapas com vencedoras publicadas e protetores já definidos; sem vagas vazias.
+  // Só aparecem vencedoras publicadas e protetores já definidos; sem vagas vazias.
   function renderContempladas() {
     el.contempladas.innerHTML = '';
-    let colunas = 0;
 
-    const primeiras = protetores.filter(function (p) {
+    // Uma coluna por beneficiada, numeradas em sequência: as anteriores à votação e depois as etapas.
+    const beneficiadas = protetores.filter(function (p) {
       return p.tipo === 'ong' && p.status === 'definida' && p.nome;
     });
-    if (primeiras.length) {
-      const coluna = criar('div', 'contempladas-coluna');
-      coluna.appendChild(criar('h4', 'contempladas-titulo', 'Primeira beneficiada'));
-      primeiras.forEach(function (inst) { coluna.appendChild(cartaoContemplada(inst)); });
-      el.contempladas.appendChild(coluna);
-      colunas += 1;
-    }
-
     [1, 2, 3].forEach(function (n) {
-      const instituicoes = ((estado.vencedoras && estado.vencedoras[n]) || [])
-        .map(function (id) { return porId[id]; })
-        .filter(Boolean);
-      if (!instituicoes.length) return;
-      const coluna = criar('div', 'contempladas-coluna');
-      coluna.appendChild(criar('h4', 'contempladas-titulo', 'Etapa ' + n));
-      instituicoes.forEach(function (inst) { coluna.appendChild(cartaoContemplada(inst)); });
-      el.contempladas.appendChild(coluna);
-      colunas += 1;
+      ((estado.vencedoras && estado.vencedoras[n]) || []).forEach(function (id) {
+        if (porId[id]) beneficiadas.push(porId[id]);
+      });
     });
+    beneficiadas.forEach(function (inst, i) {
+      const coluna = criar('div', 'contempladas-coluna');
+      const titulo = ORDINAIS[i] ? ORDINAIS[i] + ' beneficiada' : 'Beneficiada';
+      coluna.appendChild(criar('h4', 'contempladas-titulo', titulo));
+      coluna.appendChild(cartaoContemplada(inst));
+      el.contempladas.appendChild(coluna);
+    });
+    const colunas = beneficiadas.length;
 
     const definidos = protetores.filter(function (p) {
       return p.tipo === 'protetor' && p.status === 'definida' && p.nome;
@@ -448,9 +453,9 @@
           if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
           renderLista();
           mensagem(
-            votosUsados(estado.etapaAtual) >= VOTOS_POR_PESSOA
-              ? 'Voto registrado! Você usou seus ' + VOTOS_POR_PESSOA + ' votos nesta etapa. Obrigado por participar!'
-              : 'Voto registrado! Você ainda pode votar em mais 1 instituição.'
+            votosUsados(estado.etapaAtual) >= limiteDeVotos()
+              ? 'Voto registrado! Você usou seus ' + limiteDeVotos() + ' votos nesta etapa. Obrigado por participar!'
+              : 'Voto registrado! ' + restantesTexto()
           );
           return;
         }
@@ -479,7 +484,7 @@
 
   function iniciarVoto(id) {
     if (enviando || estado.fase !== 'aberta') return;
-    if (votosUsados(estado.etapaAtual) >= VOTOS_POR_PESSOA || jaVotouEm(estado.etapaAtual, id)) return;
+    if (votosUsados(estado.etapaAtual) >= limiteDeVotos() || jaVotouEm(estado.etapaAtual, id)) return;
     enviando = true;
     ongPendente = id;
     etapaPendente = estado.etapaAtual;

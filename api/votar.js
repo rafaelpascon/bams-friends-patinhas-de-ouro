@@ -7,6 +7,7 @@ const {
   lerEtapas,
   contarLinhas,
   calcularEstado,
+  votosPorPessoa,
 } = require('./_comum');
 
 async function tokenValido(cfg, token, ip) {
@@ -64,7 +65,8 @@ module.exports = async (req, res) => {
       cfg,
       '/rest/v1/votos?select=id&ip_hash=eq.' + ipHash + '&etapa=eq.' + etapa + '&teste=eq.' + cfg.modoTeste
     );
-    if (total >= cfg.maxPorIp) {
+    // Padrão: cabem 3 pessoas por conexão.
+    if (total >= (cfg.maxPorIp || 3 * votosPorPessoa(etapa))) {
       return res.status(429).json({ erro: 'limite_por_conexao' });
     }
 
