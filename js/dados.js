@@ -27,11 +27,24 @@
     return protetores;
   };
 
+  // Um erro passageiro do servidor não pode deixar a votação vazia: tenta mais 2 vezes.
   BF.carregarEstado = function () {
-    return fetch('/api/votacao', { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('votacao');
-      return r.json();
-    });
+    function tentar(restantes) {
+      return fetch('/api/votacao', { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('votacao');
+          return r.json();
+        })
+        .catch(function (erro) {
+          if (restantes <= 0) throw erro;
+          return new Promise(function (resolver) {
+            setTimeout(resolver, 1000);
+          }).then(function () {
+            return tentar(restantes - 1);
+          });
+        });
+    }
+    return tentar(2);
   };
 
   BF.obterEstadoInicial = function () {
